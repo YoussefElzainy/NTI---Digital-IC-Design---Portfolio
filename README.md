@@ -2,6 +2,10 @@
 
 Lab work and the final project from the Digital IC Design Using FPGA training at the National Telecommunication Institute (August to September 2026).
 
+## Overview Diagram
+
+![NTI Training Portfolio overview diagram](docs/overview.png)
+
 ## Final Project
 
 [Packet Routing System](Final%20Project): a four-port router with FIFO buffering and round-robin arbitration, built as a team project.

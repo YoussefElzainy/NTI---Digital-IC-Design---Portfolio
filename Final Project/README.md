@@ -705,6 +705,8 @@ endmodule
 <img width="838" height="477" alt="image" src="https://github.com/user-attachments/assets/09273bda-ecfe-4eb8-b9b9-dc4891a78f95" />
 <img width="975" height="340" alt="image" src="https://github.com/user-attachments/assets/244707a4-e851-4cb3-83ce-248011390af3" />
 
+> Waveforms and schematics were captured before the FIFO read control was changed to wait for the routing block.
+
 ## 6. Synthesis
 
 ### 6.1 RTL Schematic

@@ -15,6 +15,11 @@ module Router_Top #(
     wire grant0, grant1, grant2, grant3;
     wire [DATA_WIDTH-1:0] data_out;
     wire packet_valid;
+    wire routing_busy;
+
+    // Read the next packet only when the routing block can accept it,
+    // otherwise back-to-back packets are popped from the FIFOs and lost.
+    wire fifo_read_enable = Router_Ready && !routing_busy && !packet_valid;
 
     FIFO_Arbiter_System #(.DATA_WIDTH(DATA_WIDTH)) inst_arb (
         .clk(clk),
@@ -27,7 +32,7 @@ module Router_Top #(
         .data_in1(data_in1),
         .data_in2(data_in2),
         .data_in3(data_in3),
-        .Router_Ready(Router_Ready),
+        .Router_Ready(fifo_read_enable),
         .empty0(empty0),
         .empty1(empty1),
         .empty2(empty2),
@@ -60,7 +65,8 @@ module Router_Top #(
         .port0_data(port0_data),
         .port1_data(port1_data),
         .port2_data(port2_data),
-        .port3_data(port3_data)
+        .port3_data(port3_data),
+        .busy(routing_busy)
     );
 
 endmodule
